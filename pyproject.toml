@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gatemind"
+version = "0.1.0"
+description = "Semantic field tokenization and league-regularized counterfactual optimization for adversarial multi-UAV gate contests"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+llm = ["torch>=2.1", "transformers>=4.44", "peft>=0.12", "accelerate>=0.33"]
+dev = ["pytest>=7.4", "matplotlib>=3.7"]
+
+[tool.setuptools.packages.find]
+include = ["gatemind*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

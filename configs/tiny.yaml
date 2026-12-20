@@ -1,0 +1,27 @@
+seed: 0
+output_dir: runs/tiny
+backbone:
+  kind: tiny
+  tiny_dim: 96
+  tiny_layers: 2
+  tiny_heads: 4
+stage1:
+  epochs: 2
+  batch_size: 32
+  corpus_size: 600
+  oracle_fp_iters: 300
+stage2:
+  iterations: 3
+  snapshots_per_iter: 4
+  group_size: 4
+  opponents_per_group: 2
+  horizon: 4.0
+  collect_matches_per_iter: 1
+  snapshot_stride: 6
+  minibatch: 4
+league:
+  exploiter_every: 0
+  snapshot_every: 2
+eval:
+  arenas: [open]
+  matches_per_pair: 2

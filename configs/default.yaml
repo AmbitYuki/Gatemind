@@ -1,0 +1,39 @@
+seed: 0
+output_dir: runs/gatemind
+backbone:
+  kind: hf
+  name: Qwen/Qwen2.5-1.5B
+  lora_rank: 16
+  lora_alpha: 32
+  dtype: bfloat16
+tokenizer:
+  budget: 20
+  event_len: 6
+  event_tokens: 8
+  n_field_tokens: 16
+  tau_c: 3.2
+  kappa_c: 1.0
+heads:
+  sinkhorn_eps: 0.2
+  sinkhorn_iters: 20
+  kappa_w: 1.0
+stage1:
+  epochs: 3
+  lr: 2.0e-4
+  batch_size: 64
+  corpus_size: 120000
+stage2:
+  iterations: 300
+  snapshots_per_iter: 64
+  group_size: 8
+  opponents_per_group: 4
+  horizon: 8.0
+  softmin_lambda: 2.0
+  clip_eps: 0.2
+  kl_beta: 0.02
+  lr: 2.0e-5
+league:
+  max_size: 16
+  pfsp_p: 2.0
+  exploiter_every: 50
+  exploiter_steps: 50000
